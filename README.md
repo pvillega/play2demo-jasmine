@@ -1,38 +1,35 @@
-AngularJS Test
-=====================================
+# AngularJS and Jasmine tests in Play 2
 
-This is a test to try Angular Js using Play framework as the backend. It's based on the TO DO app shown as tutorial for Angular Js.
+> **Archived 2013 sample, kept for reference.** This project dates from January 2013 and targets Play 2.0.4, sbt 0.11.3, AngularJS 1.0.3 and sbt-jasmine-plugin 0.7. It is not maintained and will not build with current tooling as is.
 
-It integrates Jasmine via the [Sbt-Jasmine plugin](https://github.com/guardian/sbt-jasmine-plugin) so when you run *play test* it will run both Javascript and Play tests.
-Not that the tests added are too useful (just there to ensure it works).
+This sample uses AngularJS on the front end with Play Framework as the backend, and runs Jasmine tests for the JavaScript as part of `play test`. The app is based on the to-do example from the AngularJS tutorial.
 
-Angular templates are stored in the public folder, as they are managed by Angular itself. In this scenario Play acts as a simple backend, minimal UI defined via Scala templates. Good or bad, that depends on your taste :)
+I wrote about it on my blog: [Executing Jasmine Tests in Play 2.0.4](https://perevillega.com/posts/2013-01-26-executing-jasmine-tests-in-play-2-dot-0-4/).
 
-The AngularJs source is minimized via the default Play minimizer, that's why the file is located under 'app/assets/javascript'. Be aware that this requires you using DI with array notation.
+## How it works
 
-Known Issues
-=====================================
-I couldn't manage to run the End to End tests via Jasmine, there are several issues that I couldn't solve. I believe the only way will be to use the Play Selenium test for that, using Selenium as described [in this blog](http://paulhammant.com/2012/04/09/testing-knockout-and-angular-with-selenium2/)
+Jasmine runs through the [sbt-jasmine plugin](https://github.com/guardian/sbt-jasmine-plugin) from the Guardian. `project/Build.scala` makes the `test` task depend on the `jasmine` task, so `play test` runs the JavaScript tests first and then the Play tests. The tests themselves are minimal; they only show that the setup works.
 
+Angular templates live in the `public` folder because Angular loads them itself. Play acts as a simple backend with a minimal UI defined in Scala templates.
 
-To improve
-=====================================
-- Make the app nice (a bit of css would be good)
-- Integrate RequireJS to load the AngularJs controllers
+The app's AngularJS code lives in `app/assets/javascripts` so Play's default minifier processes it. Minification renames function parameters, so the controllers, services and config blocks declare their dependencies with the array notation.
 
-Resources
-=====================================
-- http://docs.angularjs.org/
-- http://angular-ui.github.com/
+## Known issues
 
+I couldn't get the end-to-end tests to run through Jasmine. The likely alternative is a Play Selenium test, as described in [this post by Paul Hammant](https://paulhammant.com/2012/04/09/testing-knockout-and-angular-with-selenium2/).
 
-License (MIT License)
-=====================================
+## Ideas that were never done
 
-Copyright (c) 2013 Pere Villega
+- Make the app look nicer with some CSS.
+- Load the AngularJS controllers with RequireJS.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+## Resources
 
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+- [AngularJS 1.0.3 documentation](https://code.angularjs.org/1.0.3/docs/)
+- [AngularUI](https://angular-ui.github.io/)
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+## License
+
+Released under the [MIT License](LICENSE). Copyright (c) 2013 Pere Villega.
+
+The bundled AngularJS, angular-mocks and jQuery files keep their own MIT licenses, stated in their headers.
